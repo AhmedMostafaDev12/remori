@@ -163,7 +163,7 @@ section{padding-block:clamp(64px,8vw,104px)}
 
 /* figures */
 figure.fig{margin:0; display:grid; gap:12px}
-.fig .plate{background:var(--sheet); border:1px solid var(--rule); border-radius:18px; padding:clamp(10px,1.6vw,20px); overflow-x:auto}
+.fig .plate{display:block; background:var(--sheet); border:1px solid var(--rule); border-radius:18px; padding:clamp(10px,1.6vw,20px); overflow-x:auto}
 .fig .plate img{min-width:640px; width:100%}
 .fig figcaption{font-size:15px; color:var(--ink-2); max-width:90ch}
 .fig figcaption b{color:var(--ink)}
@@ -283,6 +283,56 @@ footer{border-top:1px solid var(--rule); padding-block:30px 44px; font-size:14px
 footer .wrap{display:flex; flex-wrap:wrap; gap:12px 28px; align-items:center; justify-content:space-between}
 footer .brand svg{height:32px}
 footer a{color:var(--ink-2)}
+
+/* ---------- phones and small tablets: one clean column, nothing overlaps ---------- */
+.zoom{display:none}
+@media (max-width:760px){
+  section{padding-block:56px}
+  .hero{padding-block:24px 48px}
+  .hero::before,.hero::after{display:none}
+  .hero-grid{gap:32px}
+  .hero h1{margin-block:12px 16px}
+  .cta{margin-top:22px}
+  .cta .btn{flex:1 1 auto; justify-content:center}
+  .stage{display:grid; gap:12px; max-width:none; justify-self:stretch; margin-top:0}
+  .stage .photo{aspect-ratio:1/1; border-radius:24px}
+  .stage .photo img{object-position:50% 30%}
+  .stage .say.who,.stage .say.keys,.stage .say.pill{position:static; transform:none; max-width:none; box-shadow:none; border-radius:16px; padding:12px 14px}
+  .stage .say.pill{justify-content:flex-start; flex-wrap:wrap}
+  .scribble{display:none}
+
+  .sheet-wrap{padding:6px 6px 0; max-width:380px}
+  .sheet{transform:rotate(-1deg)}
+  .sheet-note{position:static; transform:none; text-align:left; margin-top:14px}
+  .sheet-note br{display:none}
+  .cite pre{white-space:pre-wrap; overflow-wrap:anywhere; font-size:12.5px}
+
+  .fig .plate{padding:8px; overflow:visible}
+  .fig .plate img{min-width:0}
+  .zoom{display:inline; color:var(--purple)}
+
+  .tablebox{overflow:visible; border:0; background:transparent; border-radius:0}
+  .tablebox table,.tablebox tbody{display:block; min-width:0}
+  .tablebox thead{display:none}
+  .tablebox tr{display:grid; gap:4px; padding:14px 16px; margin-bottom:10px; background:var(--sheet); border:1px solid var(--rule); border-radius:14px}
+  .tablebox td{display:block; padding:0; border:0; white-space:normal}
+  .tablebox td:first-child{font:800 16px/1.3 var(--display); color:var(--ink)}
+  .tablebox td.num{font-size:14px; color:var(--muted)}
+
+  .day-grid .phone{max-width:260px}
+  .journal li{grid-template-columns:46px 1fr; gap:22px}
+  .journal::before{left:56px}
+  .journal .entry::before{left:-16px}
+
+  .res-grid{gap:20px}
+  .panel .box{padding:14px 14px 8px}
+}
+@media (max-width:560px){
+  .phones{grid-template-columns:repeat(2,1fr); overflow:visible; padding-bottom:0; scroll-snap-type:none}
+  .phones .phone:nth-child(3){display:none}
+  .phone .frame{border-width:5px; border-radius:26px}
+  .g-row{gap:18px}
+}
 </style>
 </head>
 <body>
@@ -409,7 +459,7 @@ footer a{color:var(--ink-2)}
   <div class="wrap paper-grid">
     <div class="sheet-wrap">
       <a class="sheet" href="https://drive.google.com/file/d/1d3Q6jpgdreytYSqe07xARC0tikbVPE2R/view?usp=sharing" target="_blank" rel="noopener" aria-label="Open the paper (PDF)"><img src="img/paper_p1.jpg" alt="First page of the paper: title, the ten authors, Mansoura University, and the abstract" width="1241" height="1754" loading="lazy"></a>
-      <p class="sheet-note hand">13 pages ·<br>click to read</p>
+      <p class="sheet-note hand">13 pages · <br>click to read</p>
     </div>
     <div class="paper-meta">
       <h2 id="paper-h">Remember What Matters: Capture-Gated Memory Glasses for People Living with Alzheimer's Disease</h2>
@@ -450,8 +500,8 @@ footer a{color:var(--ink-2)}
       <p>Systems that remember everything store hours of video and search it when asked. Remori decides at the moment of capture, on the glasses, what is worth keeping as a photo, and still keeps a small vector for every second so nothing seen is lost.</p>
     </div>
     <figure class="fig">
-      <div class="plate"><img src="img/fig_teaser.jpg" alt="Figure 1 from the paper: four hand-drawn panels. Gate what matters, with kept photos of keys, medication and a stove. Remember every second, as frame vectors. Structure the day into objects, actions, facts, intentions, people and places. Answer, or abstain." width="2000" height="673" loading="lazy"></div>
-      <figcaption><b>Figure 1. Overview of Remori.</b> Smart glasses keep a photo only when a rule fires (left), store a compact vector for every second so nothing seen is lost (centre-left), turn speech and kept photos into five linked memory structures (centre-right), and answer the patient's questions with cited sources, or abstain when evidence is missing (right). Frames are from our pilot recordings.</figcaption>
+      <a class="plate" href="img/fig_teaser.jpg" target="_blank" rel="noopener" aria-label="Open the figure full size"><img src="img/fig_teaser.jpg" alt="Figure 1 from the paper: four hand-drawn panels. Gate what matters, with kept photos of keys, medication and a stove. Remember every second, as frame vectors. Structure the day into objects, actions, facts, intentions, people and places. Answer, or abstain." width="2000" height="673" loading="lazy"></a>
+      <figcaption><b>Figure 1. Overview of Remori.</b> Smart glasses keep a photo only when a rule fires (left), store a compact vector for every second so nothing seen is lost (centre-left), turn speech and kept photos into five linked memory structures (centre-right), and answer the patient's questions with cited sources, or abstain when evidence is missing (right). Frames are from our pilot recordings. <span class="zoom">Tap the figure to open it full size.</span></figcaption>
     </figure>
   </div>
 </section>
@@ -465,14 +515,14 @@ footer a{color:var(--ink-2)}
       <p>Three parts, each able to keep working when the next one is out of reach. Video is never streamed: the glasses decide what to keep, the patient's phone carries it, and the cloud turns it into memory.</p>
     </div>
     <figure class="fig">
-      <div class="plate"><img src="img/fig_architecture.jpg" alt="Figure 2 from the paper: hand-drawn architecture. Glasses with camera, capture gate, frame embedder and voice. Phones running the Flutter app. The cloud backend with the API, workers, PostgreSQL with pgvector, object storage and AI models." width="2000" height="743" loading="lazy"></div>
-      <figcaption><b>Figure 2. System architecture as deployed.</b> The glasses keep working offline; the phone relays data over BLE and Wi-Fi bursts; the backend builds memory with background workers and serves the app's screens and the answering agent.</figcaption>
+      <a class="plate" href="img/fig_architecture.jpg" target="_blank" rel="noopener" aria-label="Open the figure full size"><img src="img/fig_architecture.jpg" alt="Figure 2 from the paper: hand-drawn architecture. Glasses with camera, capture gate, frame embedder and voice. Phones running the Flutter app. The cloud backend with the API, workers, PostgreSQL with pgvector, object storage and AI models." width="2000" height="743" loading="lazy"></a>
+      <figcaption><b>Figure 2. System architecture as deployed.</b> The glasses keep working offline; the phone relays data over BLE and Wi-Fi bursts; the backend builds memory with background workers and serves the app's screens and the answering agent. <span class="zoom">Tap the figure to open it full size.</span></figcaption>
     </figure>
 
     <div class="gap-l"></div>
     <figure class="fig">
-      <div class="plate"><img src="img/fig_pipeline.jpg" alt="Figure 3 from the paper: hand-drawn memory pipeline in three stages. Capture on the glasses, build memory with cloud workers, answer." width="2000" height="673" loading="lazy"></div>
-      <figcaption><b>Figure 3. Memory pipeline.</b> (1) The gate and the frame embedder run on the glasses. (2) Cloud workers review kept photos and transcripts with language models and write five evidence-linked structures, plus both tiers of frame memory. (3) A bounded agent searches the three indexes, fuses them with reciprocal rank fusion, and answers with cited event ids or abstains.</figcaption>
+      <a class="plate" href="img/fig_pipeline.jpg" target="_blank" rel="noopener" aria-label="Open the figure full size"><img src="img/fig_pipeline.jpg" alt="Figure 3 from the paper: hand-drawn memory pipeline in three stages. Capture on the glasses, build memory with cloud workers, answer." width="2000" height="673" loading="lazy"></a>
+      <figcaption><b>Figure 3. Memory pipeline.</b> (1) The gate and the frame embedder run on the glasses. (2) Cloud workers review kept photos and transcripts with language models and write five evidence-linked structures, plus both tiers of frame memory. (3) A bounded agent searches the three indexes, fuses them with reciprocal rank fusion, and answers with cited event ids or abstains. <span class="zoom">Tap the figure to open it full size.</span></figcaption>
     </figure>
     <div class="steps">
       <div><b>1 · Capture, on the glasses</b><p>Every frame becomes a small vector. A frame is kept as a photo when the gate sees a face, readable text, a medicine box, an important object or a new scene, plus a few frames from the 30 seconds before.</p><span class="units">1 frame per second · 512-d vector · 87 object classes</span></div>
@@ -595,8 +645,8 @@ footer a{color:var(--ink-2)}
       <p>Questions are planted before recording, so every answer has a known moment in the footage. The first pilot sessions are recorded with head-mounted cameras and the participants' consent.</p>
     </div>
     <figure class="fig">
-      <div class="plate"><img src="img/fig_examples.jpg" alt="Figure 4 from the paper: four example questions in Egyptian Arabic with English translations, object location, visual recall, medication and timeline, each with two evidence frames from the pilot recordings" width="2000" height="800" loading="lazy"></div>
-      <figcaption><b>Figure 4. Example questions on our pilot recordings</b>, one per category, with evidence frames E1–E2. Questions are asked in Egyptian Arabic, with English for reference. These examples illustrate the format; final questions and answers come from the observer's log and are verified against the footage.</figcaption>
+      <a class="plate" href="img/fig_examples.jpg" target="_blank" rel="noopener" aria-label="Open the figure full size"><img src="img/fig_examples.jpg" alt="Figure 4 from the paper: four example questions in Egyptian Arabic with English translations, object location, visual recall, medication and timeline, each with two evidence frames from the pilot recordings" width="2000" height="800" loading="lazy"></a>
+      <figcaption><b>Figure 4. Example questions on our pilot recordings</b>, one per category, with evidence frames E1–E2. Questions are asked in Egyptian Arabic, with English for reference. These examples illustrate the format; final questions and answers come from the observer's log and are verified against the footage. <span class="zoom">Tap the figure to open it full size.</span></figcaption>
     </figure>
   </div>
 </section>
