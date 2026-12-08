@@ -294,11 +294,20 @@ footer a{color:var(--ink-2)}
   .hero h1{margin-block:12px 16px}
   .cta{margin-top:22px}
   .cta .btn{flex:1 1 auto; justify-content:center}
-  .stage{display:grid; gap:12px; max-width:none; justify-self:stretch; margin-top:0}
-  .stage .photo{aspect-ratio:1/1; border-radius:24px}
-  .stage .photo img{object-position:50% 30%}
-  .stage .say.who,.stage .say.keys,.stage .say.pill{position:static; transform:none; max-width:none; box-shadow:none; border-radius:16px; padding:12px 14px}
-  .stage .say.pill{justify-content:flex-start; flex-wrap:wrap}
+  /* the notes float on the photo, as on a laptop, placed clear of the face */
+  .stage{display:block; position:relative; width:100%; max-width:420px; justify-self:center; margin-top:0; padding-block:18px 74px}
+  .stage .photo{width:78%; margin-inline:auto; aspect-ratio:4/5; border-radius:24px}
+  .stage .photo img{object-position:50% 25%}
+  .stage .say.who,.stage .say.keys,.stage .say.pill{position:absolute; max-width:60%; padding:9px 11px 10px; border-width:1.6px; border-radius:13px 16px 12px 17px; box-shadow:3px 3px 0 var(--lavender)}
+  .stage .say p{font-size:15px}
+  .stage .say .ar{font-size:15px; margin-bottom:1px}
+  .stage .say small{font-size:12.5px; margin-top:5px}
+  .stage .say .q{font-size:13.5px; margin-bottom:3px}
+  .stage .say.who{left:0; right:auto; top:0; bottom:auto; max-width:56%; transform:rotate(-2deg)}
+  .stage .say.keys{right:0; left:auto; top:auto; bottom:48px; transform:rotate(1.5deg)}
+  .stage .say.pill{left:3%; right:auto; top:auto; bottom:0; max-width:none; gap:8px; padding:8px 11px; transform:rotate(-1deg)}
+  .stage .say.pill b{font-size:14px}
+  .stage .say.pill p{font-size:14.5px}
   .scribble{display:none}
 
   .sheet-wrap{padding:6px 6px 0; max-width:380px}
